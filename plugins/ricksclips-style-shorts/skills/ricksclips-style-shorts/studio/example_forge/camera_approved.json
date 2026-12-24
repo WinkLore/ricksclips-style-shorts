@@ -1,0 +1,11 @@
+{
+  "about": "The approved camera of the forge hook: it follows the action (mode voz), four chained pushes, never still, the three puppets and the bar always whole inside the frame. kR = how close it is (frame:value) while the bar is lifted; kX1 = the sideways travel (frame:metres) as the blacksmith turns and offers the bar.",
+  "args": {
+    "camara": "voz",
+    "voz_cerca": "1.12",
+    "voz_margen": "-0.045",
+    "voz_dx": "0.07",
+    "kX1": "59:0.47,62:0.57,64:0.71,66:0.87,70:1.22,74:1.50,78:1.68",
+    "kR": "22:1.70,28:1.68,32:1.60,36:1.52,38:1.50,40:1.54,44:1.70,50:1.805,55:1.83"
+  }
+}

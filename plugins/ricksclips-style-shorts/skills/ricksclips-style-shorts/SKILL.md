@@ -1,6 +1,6 @@
 ---
 name: ricksclips-style-shorts
-description: Make vertical animated story shorts (1080x1920, 30 fps, ~60 s) in the Ricks Clips style - flat 2D card characters with bean heads inside a lit, painted 3D world - with Remotion + three.js, using a measured 8-step workflow, the exact prompts, and three automatic checks (still-frame meter, smooth-camera test, collision check). Use when the user wants a Ricks Clips style short, a cartoon history/story short with 2D characters in 3D, or asks to measure, build, direct, check or fix such a short.
+description: Make vertical animated story shorts (1080x1920, 30 fps, ~60 s) in the Ricks Clips style - flat 2D card characters with bean heads inside a lit, painted 3D world - with Remotion + three.js, using a measured 8-step workflow, the 7 prompts in order, the studio recipe of our published shorts (Blender in the background), and automatic checks (still-frame meter, smooth-camera test, collision check). Use when the user wants a Ricks Clips style short, a cartoon history/story short with 2D characters in 3D, or asks to measure, build, direct, check or fix such a short.
 ---
 
 # Ricks Clips style shorts (Remotion + three.js)
@@ -11,6 +11,23 @@ painted 3D world with real warm lights, violet shadows, fog by distance and dust
 
 **The one idea that makes it work:** every mistake becomes a check that runs before a human sees the video.
 A passing number is NOT an approval: always look at the frames next to the reference at the same size.
+
+## Two routes (tell the user which one you are on)
+| | Fast preview | Studio route |
+|---|---|---|
+| What | Remotion + three.js (`starter/`). Frames in seconds, good to block a story and try acting | `studio/`: **the recipe our published shorts are made with** (drawn puppets on cards, a world built by code with a painted finish, real light, fire and sparks). Blender makes the pictures **in the background; the user never opens it** |
+| Use it for | first drafts, timing against the voice, the starter exercise | the look of the finished short; the worked example is the first shot of "The red-hot iron" |
+| Start | `cd starter && npm install` | `python studio/studio.py check`, then `python studio/studio.py forge` |
+
+**What the user has to install, in plain words:** Blender, a free download from blender.org (just install it, never open it), and
+Node. Everything else you set up yourself: Python packages (`pip install numpy opencv-python`), the puppet tools (`studio.py` runs
+`npm install` and fetches a small headless browser the first time) and the 3D models (downloaded by script, credited in CREDITS.md).
+Run `python studio/studio.py check` and tell the user, without jargon, only what is missing. No graphics card is needed: the render
+falls back to the processor (slower, same picture). Test at 540x960 first, always.
+
+**The order of the 7 prompts matters.** `PROMPTS.md` opens with "The 7 prompts, in order": characters, world, light, acting,
+nothing goes through anything, camera, the first three seconds. They build on each other; do one, do its quick test, then the next.
+After every fix, write the rule in NOTES.md and, if it can be measured, add a check. Finish with the gate.
 
 ## What is in this folder
 | Path | What |
@@ -24,6 +41,11 @@ A passing number is NOT an approval: always look at the frames next to the refer
 | `checks/still_frame.py` | Still-frame meter: how much the picture changes every 0.5 s, against the reference. |
 | `checks/smooth_camera.py` | Smooth-camera test: one bell per move, no shakes, no sudden zooms, never dead. |
 | `starter/checks/collisions.ts` | Collision check on every frame without rendering (props, hands, bodies). |
+| `studio/` | **Studio route.** `studio.py` (one command), `puppets/`, `world/` (+ the light), `fx/`, `cards/`, `render/`, `example_forge/` (worked example with direction, acting and approved camera), `blank_stage/`. Each piece has a short README with its functions and parameters. Start at `studio/README.md`. |
+| `checks/side_by_side.py` | Your stills above the reference stills, same size, one sheet to look at. Works on any project. |
+| `checks/ground_colour.py` | Ground in sun and in shadow: flags pink or purple casts (sunlit ground is warm sand or gold; only shadows lean violet). |
+| `checks/held_pose.py` | Finds statues from a strip of stills, with the camera cancelled. |
+| `checks/pass_through.py` | Nothing goes through anything, in any Blender scene (cards against objects, frame by frame). |
 | `blender/` | Blender (pro) route: `build_shot.py` rebuilds the tutorial shot from `direction.json` and renders it in Cycles, headless. |
 
 The default look is `final`. Its camera and lights follow the film. Adjust `bodyTurn` to turn the captain’s clothes. The `lampX` and `cameraAngle` controls belong to `v1`. For tutorial 4 select `v1` in Studio or append `--props=v1.json` to a render.
@@ -98,6 +120,21 @@ Render the starter hook (`npx remotion render Hook out/hook.mp4 --scale=0.5 --pr
 Collisions and camera pass. `still_frame` shows `<MED` in the first 3 s: the hook is calmer than the reference.
 Fix it the right way (bigger chewing cycle, the swordsman's laugh, the captain's reaction earlier), never with shakes,
 until all three pass. That loop - check, find the real cause, fix, re-check - is the whole method.
+
+## Studio route (the recipe of the published shorts)
+`python studio/studio.py forge` rebuilds the first shot of "The red-hot iron" end to end: downloads the 10 models, draws the puppet
+cards, repaints the models, builds and lights the forge yard, assembles the shot with the approved camera and renders stills
+(default frames 0, 42, 100 at 540x960, 48 samples). `--frames 0-131 --video` renders the whole shot; `--res 1080x1920` the final.
+Each step is skipped when its result exists (`--from <step>` redoes from there). For a new short, copy `example_forge/` and change
+what is built: the functions, the light and the checks stay. Still frames are checked with `checks/side_by_side.py`,
+`ground_colour.py`, `held_pose.py` and the assembled scene with `pass_through.py`:
+```
+python checks/side_by_side.py --ours out/f_0000.png out/f_0042.png out/f_0100.png --ref ref/a.png ref/b.png ref/c.png --out sheet.jpg
+python checks/ground_colour.py out/f_0042.png [--ref ref/b.png]      -> GROUND OK
+python checks/held_pose.py out/strip/ --box hero:0.1,0.2,0.5,0.7     -> HELD POSE OK
+blender -b work/forge_shot.blend --python checks/pass_through.py -- step=4 "allow=p2d_herrero*:barra_hierro"   -> PASS-THROUGH OK
+```
+Needs Blender 5.x (made and tested on 5.2 LTS), Node 18+, Python with numpy and opencv-python. Details: `studio/README.md`.
 
 ## Blender (pro) route
 The tutorial `v1` direction file, rendered by Blender in the background (the user never opens Blender). Real bounced light, soft

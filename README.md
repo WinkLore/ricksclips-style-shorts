@@ -13,6 +13,9 @@ the measured numbers and the three checks that catch Claude's mistakes before yo
 - `starter/` - a working Remotion + three.js project with the first five seconds of the rum short and the four-second tutorial shot. Both use camera-facing heads and cylinder-wrapped clothes.
 - `checks/still_frame.py` - still-frame meter. `checks/smooth_camera.py` - smooth-camera test. `starter/checks/collisions.ts` - collision check on every frame.
 - `blender/` - the Blender (pro) route: the v1 tutorial shot rebuilt and rendered in Cycles, headless.
+- **New in 1.4.0: `studio/`** - the recipe our published shorts are made with: drawn puppets, a painted world built by code, the light, fire and sparks, shadows, the render recipe, and the first shot of "The red-hot iron" as a worked example you can rebuild with one command. Blender runs in the background; you never open it.
+- **New in 1.4.0: "The 7 prompts, in order"** at the top of `PROMPTS.md`, each with a quick test you do by eye.
+- **New in 1.4.0: four checks that work on any project** - `checks/side_by_side.py`, `ground_colour.py`, `held_pose.py`, `pass_through.py`.
 
 ## Choose the look
 
@@ -58,6 +61,16 @@ python <skill folder>/checks/smooth_camera.py out/hook_half.mp4
 python <skill folder>/checks/still_frame.py out/hook_half.mp4
 ```
 Then tell Claude: "Use the ricksclips-style-shorts skill. My story is: ..."
+
+## Studio route (v1.4.0)
+```
+python studio/studio.py check     # tells you what is missing (Blender is a free download; Claude sets up the rest)
+python studio/studio.py forge     # rebuilds the first shot of "The red-hot iron": three stills at 540x960
+python studio/studio.py blank     # your characters on a neutral stage with the same light
+```
+No graphics card needed (it falls back to the processor: about a minute per test still). The six credited models come as one
+5.6 MB download from this repository's release page; the other four from Poly Haven. Credits: `CREDITS.md`.
+The order of the 7 prompts matters: characters, world, light, acting, nothing goes through anything, camera, first three seconds.
 
 ## Blender (pro) route
 Same direction file, but Claude builds the shot in Blender. You never touch Blender. It runs in the background.

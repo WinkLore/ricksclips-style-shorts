@@ -1,0 +1,15 @@
+{
+  "about": "The 10 downloaded models of the forge yard. Poly Haven ones are CC0; the pack holds six CC BY 4.0 models (credits in CREDITS.md and inside the pack).",
+  "polyhaven": {
+    "cross_pein_hammer": "2k",
+    "wooden_bucket_01": "2k",
+    "wine_barrel_01": "1k",
+    "wooden_lantern_01": "1k"
+  },
+  "pack": {
+    "url": "https://github.com/WinkLore/ricksclips-style-shorts/releases/download/v1.4.0/forge_models_v1.zip",
+    "env": "STUDIO_FORGE_MODELS",
+    "folder": "forge_models_v1",
+    "files": ["brazier.glb", "anvil.glb", "blacksmith_equipment.glb", "tongs.glb", "water_tub.glb", "tools_set.glb"]
+  }
+}

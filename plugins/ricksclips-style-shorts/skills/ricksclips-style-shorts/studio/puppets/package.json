@@ -1,0 +1,12 @@
+{
+  "name": "studio-puppets",
+  "private": true,
+  "description": "Draws the puppet cards (SVG -> PNG) for the studio route.",
+  "type": "module",
+  "scripts": {
+    "cards": "node make.mjs cards.ts --out ../../work/cards"
+  },
+  "dependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
