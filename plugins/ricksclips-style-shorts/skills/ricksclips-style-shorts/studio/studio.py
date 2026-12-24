@@ -19,7 +19,7 @@ Options (forge and blank):
     key=value       extra numbers for the scene scripts (for example sol=4.0 or rico_dx=0.3)
 
 Blender is found through the BLENDER environment variable, then the PATH, then the usual install folders (Windows, macOS, Linux).
-The forge models pack is downloaded from the skill's release page; STUDIO_FORGE_MODELS can point at a local copy of the zip.
+The forge models pack is downloaded from the assets folder of the skill's repository; STUDIO_FORGE_MODELS can point at a local copy of the zip.
 """
 import glob, json, os, re, shutil, subprocess, sys, time
 import functools

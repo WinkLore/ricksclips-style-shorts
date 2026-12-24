@@ -7,7 +7,7 @@
     "wooden_lantern_01": "1k"
   },
   "pack": {
-    "url": "https://github.com/WinkLore/ricksclips-style-shorts/releases/download/v1.4.0/forge_models_v1.zip",
+    "url": "https://raw.githubusercontent.com/WinkLore/ricksclips-style-shorts/main/assets/forge_models_v1.zip",
     "env": "STUDIO_FORGE_MODELS",
     "folder": "forge_models_v1",
     "files": ["brazier.glb", "anvil.glb", "blacksmith_equipment.glb", "tongs.glb", "water_tub.glb", "tools_set.glb"]

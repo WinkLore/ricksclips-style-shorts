@@ -5,7 +5,7 @@
 Downloaded by `studio/world/fetch_models.py`; none of them is stored in this repository.
 
 Six models from Sketchfab under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shipped together as `forge_models_v1.zip`
-(release asset). **If you publish a video made with them, credit the authors**; the suggested line is at the end of this section.
+(in `assets/` of this repository). **If you publish a video made with them, credit the authors**; the suggested line is at the end of this section.
 Changes made: geometry untouched; only the base-colour texture is kept, reduced to 1024 px; the skill scales and repaints each model.
 
 | Title | Author | Source | Licence |

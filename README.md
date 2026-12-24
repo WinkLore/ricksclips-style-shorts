@@ -69,7 +69,7 @@ python studio/studio.py forge     # rebuilds the first shot of "The red-hot iron
 python studio/studio.py blank     # your characters on a neutral stage with the same light
 ```
 No graphics card needed (it falls back to the processor: about a minute per test still). The six credited models come as one
-5.6 MB download from this repository's release page; the other four from Poly Haven. Credits: `CREDITS.md`.
+5.6 MB download from the `assets/` folder of this repository; the other four from Poly Haven. Credits: `CREDITS.md`.
 The order of the 7 prompts matters: characters, world, light, acting, nothing goes through anything, camera, first three seconds.
 
 ## Blender (pro) route
