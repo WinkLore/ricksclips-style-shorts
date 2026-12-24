@@ -47,6 +47,9 @@ Code names are in Spanish (it is the studio's working code, unchanged so that it
 | `shot` | puts puppets, bar, fire, sparks and the approved camera in the world | `forge_shot.blend` |
 | `render` | renders the frames you ask for | `out/f_####.png` |
 
+Measured from an empty folder, on the processor only: 9 minutes for the three test stills (models 9 s, cards 3 min, kit and world 40 s,
+measuring 1.5 min, shot 12 s, render 3 min). With a graphics card the render step drops to under half a minute.
+
 Each step is skipped when its result already exists; `--from <step>` redoes from there, `--only <step>` runs one.
 Every scene script takes `key=value` numbers after the command (for example `sol=4.0 cielo=0.55`), so a fix is one number, not a rewrite.
 

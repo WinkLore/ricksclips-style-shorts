@@ -23,3 +23,8 @@ cards), `contacto` (feet contact shadow), `mb=0` (no motion blur); to render: `r
 ## What the shot script checks while it builds (read its log, `log/shot.log`)
 Puppets whole inside the frame with air at the sides, the bar never across a face, feet on the stones, hands on the bar on every
 frame, nothing touching the set, the size of the figure through the move. A line that says a rule is not met is a note to fix.
+
+## A note on the ground colour check
+`checks/ground_colour.py` on its own reads this yard's sunlit flagstones as rosy (hue about 40 degrees) and says PINK CAST: the
+stones are terracotta on purpose and the shot was approved like that. For this world compare against an approved frame instead
+(`--ref`), which is what the check is for when a floor is not meant to be sand.

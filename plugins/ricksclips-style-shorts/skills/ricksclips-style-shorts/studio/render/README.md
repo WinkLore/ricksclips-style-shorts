@@ -6,7 +6,7 @@ HIP, oneAPI, Metal and falls back to the processor; `"cpu"` forces the processor
 
 | Use | Size | Samples | Time per frame (measured) |
 |---|---|---|---|
-| look at a still | 540x960 | 20-48 | 72 s on a desktop processor (measured); much less on a graphics card |
+| look at a still | 540x960 | 20-48 | measured at 48 samples: 50-70 s on a desktop processor, about 3 s on an RTX 3060 Ti (OptiX); same picture |
 | final | 1080x1920 | 48 | graphics card recommended |
 
 Always test at 540x960 first. Render three stills (start, peak of the action, end) before a whole shot.

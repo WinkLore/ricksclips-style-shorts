@@ -21,7 +21,10 @@ Exit code 1 if any frame fails.
 Needs: numpy, opencv-python.
 """
 import math, sys
-import numpy as np, cv2
+try:
+    import numpy as np, cv2
+except ImportError:
+    sys.exit("This check needs two free Python packages. Run:  %s -m pip install numpy opencv-python" % sys.executable)
 
 
 def measure(path, box):

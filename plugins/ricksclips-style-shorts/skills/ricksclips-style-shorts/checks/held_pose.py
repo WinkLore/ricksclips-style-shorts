@@ -16,7 +16,10 @@ Do not fix a hold with camera shake: the camera is cancelled here, so it would n
 Needs: numpy, opencv-python.
 """
 import os, re, sys
-import numpy as np, cv2
+try:
+    import numpy as np, cv2
+except ImportError:
+    sys.exit("This check needs two free Python packages. Run:  %s -m pip install numpy opencv-python" % sys.executable)
 
 W = 360          # working width
 THR = 14         # grey levels (0-255) for "this pixel changed"

@@ -12,7 +12,10 @@ It also prints, for each pair, the mean brightness and saturation of both, so a 
 Needs: numpy, opencv-python.
 """
 import os, sys
-import numpy as np, cv2
+try:
+    import numpy as np, cv2
+except ImportError:
+    sys.exit("This check needs two free Python packages. Run:  %s -m pip install numpy opencv-python" % sys.executable)
 
 
 def read(p):

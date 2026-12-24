@@ -22,6 +22,8 @@ Blender is found through the BLENDER environment variable, then the PATH, then t
 The forge models pack is downloaded from the skill's release page; STUDIO_FORGE_MODELS can point at a local copy of the zip.
 """
 import glob, json, os, re, shutil, subprocess, sys, time
+import functools
+print = functools.partial(print, flush=True)      # progress shows up at once, also when the output goes to a file
 
 HERE = os.path.dirname(os.path.abspath(__file__)).replace(os.sep, "/")
 STEPS = ("models", "cards", "kit", "world", "prep", "shot", "render")
